@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+/* Achromatic ledger (taste-skill app style, seed 1316639960). The chrome holds
+   no colour: actions are near-black, surfaces are separated by one hairline or
+   one tone step, and the single hue (--accent) is spent only on the data a
+   reader is checking — citations and the passages they point at. A second hue
+   on buttons or tabs would compete with the citation marks for attention. */
+:root,
+[data-theme='light'] {
+  /* The ground is a low-chroma stone rather than a stock #f8f8f8: this is a
+     notebook, read for hours, and a warmer cream read as yellow. Cards stay
+     white on it. */
+  --background: #f4f4f2;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --primary: #141414;
+  --primary-hover: #2e2e2e;
+  /* Text and icons drawn on --primary; dark mode inverts --primary to white,
+     so this cannot be a literal. */
+  --primary-foreground: #ffffff;
+  --secondary: #ededeb;
+  --secondary-foreground: #0a0a0a;
+  --muted: #ededeb;
+  /* The lightest grey that still clears 4.5:1 on both white and the ground. */
+  --muted-foreground: #63635e;
+  --accent: #1d5fbf;
+  --accent-foreground: #ffffff;
+  /* Fill for a selected row: the neutral pill the sidebar's active item uses,
+     so a selection is never mistaken for a hover or a focus ring. */
+  --accent-bg: #e6e6e3;
+  --border: #e4e4e0;
+  --input: #d3d3cf;
+  --ring: #1d5fbf;
+  --radius: 8px;
+
+  --sidebar-bg: #f4f4f2;
+  --sidebar-border: #e4e4e0;
+
+  /* The brand mark keeps its own colours (#73); it must not follow --primary
+     into black. */
+  --brand-from: #1a73e8;
+  --brand-to: #9b51e0;
+
+  /* What floats (dialogs, popovers, menus) and the scrim behind it. In dark
+     mode a floating panel has to be lighter than the page, and the scrim
+     stronger, or a dialog sits on the page in the same tone and reads as part
+     of it. */
+  --popover: #ffffff;
+  --overlay: rgb(0 0 0 / 0.4);
+
+  --success: #2e7d32;
+  --warning: #92400e;
+  --error: #c4242a;
+  /* Pale notice grounds; the ink on them is the matching status colour. */
+  --success-bg: #dcfae5;
+  --warning-bg: #fffbeb;
+  --error-bg: #ffedea;
+
+  --font-ui: var(--font-geist), "Noto Sans TC", "PingFang TC", "Microsoft JhengHei",
+    "Hiragino Sans", system-ui, sans-serif;
+  --font-code: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+/* True neutral dark, no navy: elevation by lightness, the hue lifted until it
+   clears 4.5:1 on the surfaces it sits on. */
+[data-theme='dark'] {
+  --background: #111111;
+  --foreground: #ededed;
+  --card: #191919;
+  --card-foreground: #ededed;
+  --primary: #f2f2f2;
+  --primary-hover: #d9d9d9;
+  --primary-foreground: #111111;
+  --secondary: #222222;
+  --secondary-foreground: #ededed;
+  --muted: #222222;
+  --muted-foreground: #b4b4b4;
+  --accent: #79aefc;
+  --accent-foreground: #111111;
+  --accent-bg: #2a2a2a;
+  --border: #2e2e2e;
+  --input: #444444;
+  --ring: #79aefc;
+  --sidebar-bg: #111111;
+  --sidebar-border: #2e2e2e;
+  --brand-from: #8ab4f8;
+  --brand-to: #bb86fc;
+  --popover: #242424;
+  --overlay: rgb(0 0 0 / 0.7);
+  --success: #3fc07a;
+  --warning: #e0a84f;
+  --error: #ef6b7f;
+  --success-bg: #172a1d;
+  --warning-bg: #2b2414;
+  --error-bg: #2c1a20;
+}
+
+.project-cover {
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.project-cover[data-cover-color] {
+  background-color: var(--cover-light-background);
+  color: var(--cover-light-foreground);
+}
+
+option[data-cover-color] {
+  background-color: var(--cover-light-background);
+  color: var(--cover-light-foreground);
+}
+
+[data-theme='dark'] .project-cover[data-cover-color] {
+  background-color: var(--cover-dark-background);
+  color: var(--cover-dark-foreground);
+}
+
+[data-theme='dark'] option[data-cover-color] {
+  background-color: var(--cover-dark-background);
+  color: var(--cover-dark-foreground);
+}
+
+.theme-icon--sun {
+  display: none;
+}
+
+[data-theme='dark'] .theme-icon--sun {
+  display: block;
+}
+
+[data-theme='dark'] .theme-icon--moon {
+  display: none;
+}
+
+/* Must stay inside a cascade layer: unlayered rules outrank every layer, so an
+   unlayered reset here would defeat Tailwind's own padding and margin
+   utilities regardless of specificity. */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* Native radios and checkboxes otherwise paint in the browser's own blue,
+     a second hue next to the citation marks. */
+  accent-color: var(--primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-code);
+}
+
+/* Counts, timestamps and sizes update in place; proportional digits make them
+   jitter as they change. */
+.tabular-nums,
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+.transition-base {
+  transition-property: background-color, border-color, color, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Keep the reading treatment local: generated slides and exported previews
+   have their own typography and must not inherit the workspace's measure. */
+.research-prose {
+  font-size: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.research-prose p {
+  margin-bottom: 12px;
+}
+
+.research-prose > :first-child {
+  margin-top: 0;
+}
+
+.research-prose > :last-child {
+  margin-bottom: 0;
+}
+
+.research-prose :where(ul, ol) {
+  padding-inline-start: 20px;
+  list-style-position: outside;
+}
+
+.workspace-shell .lucide,
+.auth-page .lucide {
+  stroke-width: 1.5;
+}
+
+.workspace-shell :where(button, summary) > .lucide,
+.auth-page .lucide {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* A keyboard path must stay visible even for quiet icon-only controls whose
+   normal state intentionally blends into the panel. */
+:where(.workspace-shell, .auth-page) :where(button, a, summary, select, input, textarea):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.citation-marker {
+  font-family: var(--font-code);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-heading {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--input);
+}
+
+/* Studio's video summary fades each scene in as it starts.
+   The guard is not decoration: a player that changes slide every few seconds is
+   exactly the motion a reader who has asked for less of it wants less of. */
+@keyframes scene-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.scene-in {
+  animation: scene-in 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-in {
+    animation: none;
+  }
+
+  .workspace-shell .animate-bounce,
+  .workspace-shell .animate-pulse,
+  .auth-page .animate-spin {
+    animation: none;
+  }
+
+  .transition-base {
+    transition-duration: 0ms;
+  }
+}
